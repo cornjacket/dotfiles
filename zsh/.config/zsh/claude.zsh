@@ -37,3 +37,58 @@ claude-leader() {
 # Tab-complete workspace names for claude-leader.
 _claude-leader() { compadd -- ${${(f)"$(claude-workspaces)"}:t} }
 (( $+functions[compdef] )) && compdef _claude-leader claude-leader
+
+# Print `claude agents --json` (on stdin) as aligned rows, sorted by start time.
+# Usage: _claude-session-rows [dir]   dir -> only sessions whose cwd is strictly inside dir
+# Prints nothing (not even the header) when no session matches.
+_claude-session-rows() {
+  local rows
+  rows=$(/usr/bin/jq -r --arg home "$HOME" --arg dir "${1%/}" '
+    (now) as $now
+    | map(select($dir == "" or (.cwd | startswith($dir + "/"))))
+    | sort_by(.startedAt) | .[]
+    | (($now - .startedAt / 1000) | floor | if . < 0 then 0 else . end) as $s
+    | (if $s < 3600 then "\($s / 60 | floor)m"
+       elif $s < 86400 then "\($s / 3600 | floor)h"
+       else "\($s / 86400 | floor)d" end) as $age
+    | (if .cwd == $home or (.cwd | startswith($home + "/"))
+       then "~" + .cwd[($home | length):] else .cwd end) as $cwd
+    | [.name // "-", .kind // "-", .status // "-", $age, $cwd] | @tsv') || return 1
+  [[ -n $rows ]] || return 0
+  { print -r -- $'NAME\tKIND\tSTATUS\tAGE\tCWD'; print -r -- $rows } | column -t -s $'\t'
+}
+
+# List running Claude Code sessions (interactive and claude -p), oldest first.
+# Usage: claude-sessions [--all]   --all -> also finished background sessions
+claude-sessions() {
+  local out
+  out=$(claude agents --json "$@" < /dev/null | _claude-session-rows) || return 1
+  [[ -n $out ]] && print -r -- $out || echo "claude-sessions: no sessions"
+}
+
+# List child sessions of a git-workspace: cwd strictly inside it (the root itself is the leader).
+# Usage: claude-children [name | path]   resolves the workspace like claude-leader
+#   no arg -> the git-workspace that contains $PWD
+#   name   -> the workspace of that name from claude-workspaces
+#   path   -> that directory
+claude-children() {
+  local root
+  if [[ -n $1 ]]; then
+    if [[ $1 == */* ]]; then
+      root=$1
+    else
+      local -a hits=(${(M)${(f)"$(claude-workspaces)"}:#*/$1})
+      (( $#hits == 1 )) || { echo "claude-children: '$1' matches ${#hits} workspaces; run claude-workspaces" >&2; return 1; }
+      root=$hits[1]
+    fi
+  else
+    root=$PWD
+    while [[ $root != / && ! -f $root/.workspace/config.yml ]]; do root=${root:h}; done
+  fi
+  [[ -f $root/.workspace/config.yml ]] || { echo "claude-children: no git-workspace at $root" >&2; return 1; }
+  root=${root:A}
+  local out
+  out=$(claude agents --json < /dev/null | _claude-session-rows "$root") || return 1
+  [[ -n $out ]] && print -r -- $out || echo "claude-children: no child sessions in ${root/#$HOME/~}"
+}
+(( $+functions[compdef] )) && compdef _claude-leader claude-children

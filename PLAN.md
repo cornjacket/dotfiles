@@ -4,10 +4,10 @@ Tracks the occasional feature work in this repo. One task = one directory.
 
 ## Where I left off
 
-- current task — none
-- next concrete step — none
+- current task — 003 (implemented, open)
+- next concrete step — owner reviews 003, then moves it to `tasks/done/`
 - files mid-edit — none
-- uncommitted / unpushed — 001 and 002 committed, not pushed
+- uncommitted / unpushed — 001, 002, 003 committed, not pushed
 - open questions — none
 
 ## How tasks work
@@ -26,6 +26,7 @@ A task README holds: **Context** (why), **Steps** (what to do), **Verification**
 | --- | --- | --- |
 | 001 | [shell/claude.zsh — Claude Code shell config](tasks/done/001-shell-claude-zsh/README.md) | done |
 | 002 | [Use GNU Stow for the symlinks](tasks/done/002-stow-links/README.md) | done |
+| 003 | [List running Claude Code sessions from the shell](tasks/open/003-claude-session-listing/README.md) | open |
 
 ## Decisions
 
