@@ -28,7 +28,7 @@ Leader child sessions run in a repo inside the workspace; the leader runs at the
 
 ## Outcome
 
-Implemented 2026-11-26. Task left open for the owner to close.
+Done 2026-11-26. The owner reviewed and approved the change.
 
 - A private helper `_claude-session-rows` formats the rows with `jq` and `column -t`. Both functions use it.
 - `claude-children` copies the workspace resolution from `claude-leader`. `claude-leader` did not change.
