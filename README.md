@@ -90,8 +90,8 @@ Claude session on this machine would simply run without these standing preferenc
 say so. That is the whole hazard — it does not announce itself, and you would notice only by
 wondering why the assistant stopped following rules you thought were loaded.
 
-Near-miss on 2026-08-04: this repo was a candidate for being moved into a managed workspace, which
-would have done exactly that. It stayed put — see below — but if you ever do move it:
+On 2026-11-26 this repo moved into `dev-workspace` (`~/src/github.com/cornjacket/dev-workspace/dotfiles`)
+with this procedure, and all three links passed the check. To move it again:
 
 1. **Before the move,** from the old location, remove the links: `stow -D -t ~ claude zsh`.
 2. Move the repo.
@@ -115,16 +115,20 @@ find ~/.claude ~/.config/zsh -maxdepth 2 -type l -lname '*dotfiles/*' ! -exec te
 The `test -e` loop is the check that matters. `readlink` prints a path whether or not anything is
 there; only `test -e` proves the target actually exists.
 
-## This repo belongs to no workspace, on purpose
+## This repo belongs to `dev-workspace` while it is in active development
 
-It is **config, not a project**. Its subject is *this machine* — it is consumed by every session in
-every repo and is a member of none of them. That puts it in the same class as the second-brain vault:
-an end product that tooling references, rather than a repo a workspace tracks. So it is deliberately
-absent from every `repos.yml`, and that absence is a decision, not an oversight.
+It is **config, not a project**. Its subject is *this machine*: every session in every repo uses it.
+That puts it in the same class as the second-brain vault, an end product that tooling references.
+On 2026-08-04 that reasoning kept it out of every workspace.
 
-The cost, stated so it is not a surprise: **nothing watches this repo.** It appears in no status
-sweep and no rollup, so uncommitted changes here are invisible until you look. `git status` in this
-directory is the only check there is.
+On 2026-11-26 the owner replaced that decision. The repo is in active development, so it now lives
+at `~/src/github.com/cornjacket/dev-workspace/dotfiles` and is listed in that workspace's
+`.workspace/repos.yml`. The daily status run now covers it, so uncommitted changes here show up
+in the sweep.
+
+When active development ends, the repo can leave the workspace. Move it with the procedure in
+[Do not move this repo without re-pointing the links](#do-not-move-this-repo-without-re-pointing-the-links),
+and remove it from `.workspace/repos.yml`.
 
 ## Guidelines — what belongs here, and what must NOT
 
