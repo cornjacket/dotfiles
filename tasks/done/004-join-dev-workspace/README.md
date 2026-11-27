@@ -27,7 +27,7 @@ That file is untracked, and the README still says the repo belongs to no workspa
 
 ## Outcome
 
-Work done 2026-11-26. The task stays open until the owner approves.
+Done 2026-11-26. The owner approved closing the task, and decided to leave the 002 Outcome as is.
 
 - Root `CLAUDE.md` committed unchanged. `stow -n -v -t ~ claude zsh` planned no change, and `~/CLAUDE.md` does not exist.
 - README: the workspace section now says the repo is in `dev-workspace` and is covered by the daily status run. The move section has a dated line for the 2026-11-26 move.
