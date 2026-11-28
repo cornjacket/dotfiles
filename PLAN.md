@@ -4,10 +4,10 @@ Tracks the occasional feature work in this repo. One task = one directory.
 
 ## Where I left off
 
-- current task — 007 workspaces-status-sweep
+- current task — none
 - next concrete step — none
 - files mid-edit — none
-- uncommitted / unpushed — 001–005 pushed; the 006 commits and the 006 close commit are not pushed
+- uncommitted / unpushed — 001–007 work pushed; the 007 close commit is not pushed
 - open questions — none
 
 ## How tasks work
@@ -30,7 +30,7 @@ A task README holds: **Context** (why), **Steps** (what to do), **Verification**
 | 004 | [Record the move into dev-workspace](tasks/done/004-join-dev-workspace/README.md) | done |
 | 005 | [Note the chat copy of the global CLAUDE.md in the README](tasks/done/005-chat-instructions-copy-note/README.md) | done |
 | 006 | [Track a CLAUDE.md for the cornjacket parent folder](tasks/done/006-parent-folder-claude-md/README.md) | done |
-| 007 | [Status sweep across every git-workspace](tasks/open/007-workspaces-status-sweep/README.md) | open |
+| 007 | [Status sweep across every git-workspace](tasks/done/007-workspaces-status-sweep/README.md) | done |
 
 ## Decisions
 

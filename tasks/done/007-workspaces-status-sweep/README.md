@@ -33,4 +33,10 @@ Out of scope: deleting or changing `git-status.sh`, any workspace Makefile or ma
 
 ## Outcome
 
-(Filled in when done.)
+Done 2026-11-28. The owner approved closing the task.
+
+- Task opened in commit `eb43e3d`.
+- `workspaces-status` in `claude.zsh`, the README row, and the parent-folder `CLAUDE.md` bullet: commit `57e56eb`. Both commits are pushed.
+- After the push, `zsh -ic 'workspaces-status; echo exit=$?'` showed all three workspaces clean and `exit=0`. This tests the exit-0 case.
+- With all repos clean, `-v` output is identical to the plain output. This is expected: `-v` only adds a `·` line per finding under a repo with pending work.
+- The owner deleted `~/src/github.com/cornjacket/git-status.sh` on 2026-11-28. `workspaces-status` replaces it.
