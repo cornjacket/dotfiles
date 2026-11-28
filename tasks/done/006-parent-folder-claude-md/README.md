@@ -47,4 +47,8 @@ Out of scope: any other file in `~/src/github.com/cornjacket/` (for example `git
 
 ## Outcome
 
-(Filled in when done.)
+Done 2026-11-28. The owner approved closing the task.
+
+- Task opened in commit `7c8e1cb`.
+- New Stow package `cornjacket/` links `~/src/github.com/cornjacket/CLAUDE.md`. The file tells a session there to start a workspace leader, not edit. The README gained the "What's here" row and `cornjacket` in every `stow` command. Commit `ed163d9`.
+- README, "Already moved without step 1?": the dead-link cleanup gained a second `find` line for `~/src/github.com/cornjacket` with `-maxdepth 1`. It removes a dead parent-folder `CLAUDE.md` and never searches the workspaces. Commit `6e083b0`.
