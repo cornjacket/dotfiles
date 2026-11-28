@@ -115,6 +115,7 @@ into this repo, then do step 3:
 
 ```sh
 find ~/.claude ~/.config/zsh -maxdepth 2 -type l -lname '*dotfiles/*' ! -exec test -e {} \; -print -delete
+find ~/src/github.com/cornjacket -maxdepth 1 -type l -lname '*dotfiles/*' ! -exec test -e {} \; -print -delete
 ```
 
 The `test -e` loop is the check that matters. `readlink` prints a path whether or not anything is
