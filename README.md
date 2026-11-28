@@ -6,7 +6,7 @@ the live location is a symlink to it, so the two never drift.**
 
 ## What's here
 
-`claude/` and `zsh/` are [GNU Stow](https://www.gnu.org/software/stow/) packages. Inside each
+`claude/`, `zsh/`, and `cornjacket/` are [GNU Stow](https://www.gnu.org/software/stow/) packages. Inside each
 package, a file sits at the same path it has under `~`. Stow links it there.
 
 | Path | Symlinked to | Purpose |
@@ -14,6 +14,7 @@ package, a file sits at the same path it has under `~`. Stow links it there.
 | `claude/.claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | **Global** Claude Code instructions — standing preferences applied in *every* repo, every session (e.g. "lead with a one-line summary", the second-brain consult rule). |
 | `claude/.claude/skills/writing-docs/` | `~/.claude/skills/writing-docs` | User-level skill for writing human-facing docs in plain technical English (word list, templates, final check). Extends the always-on style rules in the global `CLAUDE.md`; does not repeat them. |
 | `zsh/.config/zsh/claude.zsh` | `~/.config/zsh/claude.zsh` | Claude Code shell config: the `claude-yolo` alias, `claude-workspaces` (list git-workspaces), and `claude-leader` (start a named, auto-mode session at a workspace root, with tab completion). `~/.zshrc` sources it. |
+| `cornjacket/src/github.com/cornjacket/CLAUDE.md` | `~/src/github.com/cornjacket/CLAUDE.md` | Instructions for a session opened in the parent folder of the workspaces. It says not to edit there, and to start a workspace leader with `claude-leader` instead. It does not list the workspaces; `claude-workspaces` does. |
 | `prompts/` | — (not linked; open or paste) | Reusable task prompts for setting up a repo. See [New repo checklist](#new-repo-checklist). |
 | `PLAN.md`, `tasks/` | — (repo only) | Work tracking for this repo. `PLAN.md` is the index and says how tasks work; each task is a directory under `tasks/open/` or `tasks/done/`. |
 
@@ -30,8 +31,8 @@ Clone anywhere, then **run this from the repo root**:
 
 ```sh
 brew install stow
-stow -t ~ claude zsh
-for p in ~/.claude/CLAUDE.md ~/.claude/skills/writing-docs/SKILL.md ~/.config/zsh/claude.zsh; do
+stow -t ~ claude zsh cornjacket
+for p in ~/.claude/CLAUDE.md ~/.claude/skills/writing-docs/SKILL.md ~/.config/zsh/claude.zsh ~/src/github.com/cornjacket/CLAUDE.md; do
   test -e "$p" && echo "OK $p" || echo "MISSING $p"
 done
 ```
@@ -97,13 +98,13 @@ wondering why the assistant stopped following rules you thought were loaded.
 On 2026-11-26 this repo moved into `dev-workspace` (`~/src/github.com/cornjacket/dev-workspace/dotfiles`)
 with this procedure, and all three links passed the check. To move it again:
 
-1. **Before the move,** from the old location, remove the links: `stow -D -t ~ claude zsh`.
+1. **Before the move,** from the old location, remove the links: `stow -D -t ~ claude zsh cornjacket`.
 2. Move the repo.
 3. From the new location, make the links again and check them:
 
    ```sh
-   stow -t ~ claude zsh
-   for p in ~/.claude/CLAUDE.md ~/.claude/skills/writing-docs/SKILL.md ~/.config/zsh/claude.zsh; do
+   stow -t ~ claude zsh cornjacket
+   for p in ~/.claude/CLAUDE.md ~/.claude/skills/writing-docs/SKILL.md ~/.config/zsh/claude.zsh ~/src/github.com/cornjacket/CLAUDE.md; do
      test -e "$p" && echo "OK $p" || echo "MISSING $p"
    done
    ```

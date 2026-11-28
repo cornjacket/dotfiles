@@ -5,9 +5,9 @@ Tracks the occasional feature work in this repo. One task = one directory.
 ## Where I left off
 
 - current task — 006 parent-folder-claude-md
-- next concrete step — make the `cornjacket/` Stow package and link it
+- next concrete step — owner reviews 006 and approves the close
 - files mid-edit — none
-- uncommitted / unpushed — 001–005 work pushed; the 005 close commit is not pushed
+- uncommitted / unpushed — 001–005 work pushed; the 005 close commit and the 006 commits are not pushed
 - open questions — none
 
 ## How tasks work
