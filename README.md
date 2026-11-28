@@ -17,6 +17,10 @@ package, a file sits at the same path it has under `~`. Stow links it there.
 | `prompts/` | — (not linked; open or paste) | Reusable task prompts for setting up a repo. See [New repo checklist](#new-repo-checklist). |
 | `PLAN.md`, `tasks/` | — (repo only) | Work tracking for this repo. `PLAN.md` is the index and says how tasks work; each task is a directory under `tasks/open/` or `tasks/done/`. |
 
+**A second copy of part of the global `CLAUDE.md` lives in the Claude account settings.** Claude Desktop and claude.ai do not read `~/.claude/CLAUDE.md`.
+So Settings → Your Claude (older layouts: Account) → Instructions holds a copy of its "Communication" and "Plain technical English" sections, without the commit and task-doc lines.
+After you change those sections, re-paste the copy from the "Block to paste" section of the `dev-workspace` triage task `ecd1b4-claude-ai-plain-english-preferences`.
+
 To add a linked file, put it in a package at its `~`-relative path, then run `stow` again.
 Keep anything that must not be linked outside the packages, like `prompts/`.
 
