@@ -4,8 +4,8 @@ Tracks the occasional feature work in this repo. One task = one directory.
 
 ## Where I left off
 
-- current task — none
-- next concrete step — none
+- current task — 006 parent-folder-claude-md
+- next concrete step — make the `cornjacket/` Stow package and link it
 - files mid-edit — none
 - uncommitted / unpushed — 001–005 work pushed; the 005 close commit is not pushed
 - open questions — none
@@ -29,6 +29,7 @@ A task README holds: **Context** (why), **Steps** (what to do), **Verification**
 | 003 | [List running Claude Code sessions from the shell](tasks/done/003-claude-session-listing/README.md) | done |
 | 004 | [Record the move into dev-workspace](tasks/done/004-join-dev-workspace/README.md) | done |
 | 005 | [Note the chat copy of the global CLAUDE.md in the README](tasks/done/005-chat-instructions-copy-note/README.md) | done |
+| 006 | [Track a CLAUDE.md for the cornjacket parent folder](tasks/open/006-parent-folder-claude-md/README.md) | open |
 
 ## Decisions
 
