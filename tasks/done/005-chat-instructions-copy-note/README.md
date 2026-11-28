@@ -23,3 +23,6 @@ Nothing in this repo says the copy exists, so a change to those sections would n
 
 ## Outcome
 
+Done 2026-11-27. The owner approved closing the task.
+
+- README, "What's here": a note under the table says the chat copy exists, gives the settings path, names the two mirrored sections, and points to the triage task's "Block to paste" for re-pasting. Commit `1e57dcd`.
