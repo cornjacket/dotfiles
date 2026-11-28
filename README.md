@@ -12,6 +12,7 @@ package, a file sits at the same path it has under `~`. Stow links it there.
 | Path | Symlinked to | Purpose |
 | --- | --- | --- |
 | `claude/.claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | **Global** Claude Code instructions — standing preferences applied in *every* repo, every session (e.g. "lead with a one-line summary", the second-brain consult rule). |
+| `claude/.claude/statusline-command.sh` | `~/.claude/statusline-command.sh` | Claude Code status line: model, `<workspace>/<repo>` (not the bare folder name, which is ambiguous in this layout), `⎇ branch` with `*` for uncommitted tracked changes, and context-window use. `~/.claude/settings.json` runs it as `bash ~/.claude/statusline-command.sh`. It shows the session root and does not follow `cd`. |
 | `claude/.claude/skills/writing-docs/` | `~/.claude/skills/writing-docs` | User-level skill for writing human-facing docs in plain technical English (word list, templates, final check). Extends the always-on style rules in the global `CLAUDE.md`; does not repeat them. |
 | `zsh/.config/zsh/claude.zsh` | `~/.config/zsh/claude.zsh` | Claude Code shell config: the `claude-yolo` alias, `claude-workspaces` (list git-workspaces), `workspaces-status` (run `make status` in every git-workspace; `-v` for the detail), and `claude-leader` (start a named, auto-mode session at a workspace root, with tab completion). `~/.zshrc` sources it. |
 | `cornjacket/src/github.com/cornjacket/CLAUDE.md` | `~/src/github.com/cornjacket/CLAUDE.md` | Instructions for a session opened in the parent folder of the workspaces. It says not to edit there, and to start a workspace leader with `claude-leader` instead. It does not list the workspaces; `claude-workspaces` does. |
@@ -32,7 +33,7 @@ Clone anywhere, then **run this from the repo root**:
 ```sh
 brew install stow
 stow -t ~ claude zsh cornjacket
-for p in ~/.claude/CLAUDE.md ~/.claude/skills/writing-docs/SKILL.md ~/.config/zsh/claude.zsh ~/src/github.com/cornjacket/CLAUDE.md; do
+for p in ~/.claude/CLAUDE.md ~/.claude/statusline-command.sh ~/.claude/skills/writing-docs/SKILL.md ~/.config/zsh/claude.zsh ~/src/github.com/cornjacket/CLAUDE.md; do
   test -e "$p" && echo "OK $p" || echo "MISSING $p"
 done
 ```
@@ -104,7 +105,7 @@ with this procedure, and all three links passed the check. To move it again:
 
    ```sh
    stow -t ~ claude zsh cornjacket
-   for p in ~/.claude/CLAUDE.md ~/.claude/skills/writing-docs/SKILL.md ~/.config/zsh/claude.zsh ~/src/github.com/cornjacket/CLAUDE.md; do
+   for p in ~/.claude/CLAUDE.md ~/.claude/statusline-command.sh ~/.claude/skills/writing-docs/SKILL.md ~/.config/zsh/claude.zsh ~/src/github.com/cornjacket/CLAUDE.md; do
      test -e "$p" && echo "OK $p" || echo "MISSING $p"
    done
    ```
