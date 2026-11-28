@@ -36,4 +36,11 @@ Out of scope: `~/.claude/settings.json`, and the `.bak` file. The owner deletes 
 
 ## Outcome
 
-Not done yet.
+Done 2026-11-28. The owner approved closing the task.
+
+- Task opened in commit `7e9d0a3`.
+- The script in the `claude/` package, the README row, and the check-loop paths: commit `b72b71b`. Both commits are pushed.
+- `readlink ~/.claude/statusline-command.sh` points into `dotfiles/claude/.claude/`.
+- The script, run with sample JSON on stdin, prints a status line.
+- `~/.claude/statusline-command.sh.bak` is still on disk. The owner deletes it.
+- The open question (the repo name disappears during multi-choice prompts) stays open. Nobody investigated it.

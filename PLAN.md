@@ -4,10 +4,10 @@ Tracks the occasional feature work in this repo. One task = one directory.
 
 ## Where I left off
 
-- current task — 008 status-line script under Stow
+- current task — none
 - next concrete step — none
 - files mid-edit — none
-- uncommitted / unpushed — 001–007 work pushed; the 007 close commit is not pushed
+- uncommitted / unpushed — 001–008 work pushed; the 008 close commit is not pushed
 - open questions — none
 
 ## How tasks work
@@ -31,7 +31,7 @@ A task README holds: **Context** (why), **Steps** (what to do), **Verification**
 | 005 | [Note the chat copy of the global CLAUDE.md in the README](tasks/done/005-chat-instructions-copy-note/README.md) | done |
 | 006 | [Track a CLAUDE.md for the cornjacket parent folder](tasks/done/006-parent-folder-claude-md/README.md) | done |
 | 007 | [Status sweep across every git-workspace](tasks/done/007-workspaces-status-sweep/README.md) | done |
-| 008 | [Status-line script under Stow](tasks/open/008-status-line-under-stow/README.md) | open |
+| 008 | [Status-line script under Stow](tasks/done/008-status-line-under-stow/README.md) | done |
 
 ## Decisions
 
