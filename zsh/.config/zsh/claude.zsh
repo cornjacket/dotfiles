@@ -9,6 +9,20 @@ claude-workspaces() {
   for f in $HOME/src/*/*/*/.workspace/config.yml(N); do print -r -- ${f:h:h}; done
 }
 
+# Status sweep across every git-workspace, using each workspace's own registry.
+# Usage: workspaces-status [-v]   (-v: the detailed view of each workspace's status)
+# Runs every workspace even after one with pending work; returns 1 if any had pending work.
+workspaces-status() {
+  local ws rc=0
+  local -a args
+  [[ $1 == -v ]] && args=(ARGS=-v)
+  for ws in ${(f)"$(claude-workspaces)"}; do
+    print -P "%B== ${ws:t}%b"
+    make -C "$ws" --no-print-directory status $args || rc=1
+  done
+  return $rc
+}
+
 # Leader session for a git-workspace: rooted at the workspace root, named, auto mode.
 # Usage: claude-leader [name | path] [extra claude args]
 #   no arg -> the git-workspace that contains $PWD (walks up to .workspace/config.yml)
